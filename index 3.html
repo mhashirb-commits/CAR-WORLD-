@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CAR WORLD</title>
+<meta name="claude:search" content="CAR WORLD is a black and gold car showroom site with worldwide and Pakistani collections. Visitors search, filter, open car details and save favourites to a garage.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0e0d0b;--gold:#c9a45c;--hi:#f1dca7;--tx:#f4f1ea;--mut:#a39d90;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--tx);font:300 16px/1.6 Jost,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#000;z-index:10}
+h1,h2,h3,.logo{font-family:'Bodoni Moda',serif;font-weight:500;line-height:1.15}
+a{color:var(--hi);text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#000;border-bottom:1px solid #3a2f1a;display:flex;flex-wrap:wrap;justify-content:space-between;padding:6px 16px;align-items:center}
+.logo{font-size:22px;letter-spacing:.12em;color:var(--gold)}
+nav a{display:inline-block;padding:10px 7px}
+main{max-width:1000px;margin:auto;padding:0 16px 40px;min-height:70vh}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse 70% 30% at 50% 72%,#3a2d12,transparent)}
+h1{font-size:clamp(40px,12vw,84px);background:linear-gradient(100deg,#8c6a2c,var(--hi),#a8823c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:28px;margin:34px 0 14px}
+.btn{display:inline-block;min-height:46px;padding:10px 20px;margin:12px 8px 0 0;border:1px solid var(--gold);background:none;color:var(--hi);font:inherit;cursor:pointer}
+.btn.fill{background:linear-gradient(100deg,#b08d47,var(--hi));color:#000}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border-top:1px solid var(--gold);padding:16px}
+.card p,.mut{color:var(--mut)}
+svg{width:100%;max-width:420px;display:block;margin:auto}
+input,select{width:100%;min-height:46px;background:var(--card);color:var(--tx);border:1px solid #4a3d22;padding:8px;font:300 16px Jost,sans-serif}
+.filters{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-bottom:16px}.filters input{grid-column:1/-1}
+dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #2a2417;padding:10px 0}dd{text-align:right}dt{color:var(--mut)}
+footer{border-top:1px solid #3a2f1a;padding:28px 16px;text-align:center;color:var(--mut)}
+:focus-visible{outline:2px solid var(--hi)}
+table{border-collapse:collapse;min-width:600px}td,th{border-bottom:1px solid #2a2417;padding:8px;text-align:left;vertical-align:top}.diff td{color:var(--hi)}
+#top{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#000}#toast{position:fixed;left:12px;right:70px;bottom:calc(12px + env(safe-area-inset-bottom,0px));color:var(--hi);background:#000}
+main{animation:in .5s}@keyframes in{from{opacity:0}}@media(prefers-reduced-motion:reduce){main{animation:none}}
+figure img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}figcaption{font-size:12px;overflow-wrap:anywhere}
+</style></head><body>
+<header><a class="logo" href="#home">CAR WORLD</a><nav><a href="#home">Home</a><a href="#cars">Cars</a><a href="#garage">Garage</a><a href="#compare">Compare</a><a href="#showroom">3D</a><a href="#about">About</a></nav></header>
+<main id="app"></main>
+<footer><div class="logo">CAR WORLD</div><p>Discover. Customize. Experience.</p><p>Car names belong to their makers. CAR WORLD is an independent showcase.</p></footer><div id="toast" role="status"></div><button class="btn" id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+const R='Not verified yet';
+// brand|model|type|country|fuel|engine|hp|top speed|gearbox
+let W=`Lamborghini|Revuelto|Supercar|Italy|Hybrid|6.5 L V12 plug-in hybrid|1,001 hp|over 350 km/h|8-speed dual-clutch
+Ferrari|296 GTB|Supercar|Italy|Hybrid|3.0 L V6 plug-in hybrid|819 hp|over 330 km/h|8-speed dual-clutch
+Porsche|911 Turbo S (992.1)|Supercar|Germany|Petrol|3.7 L twin-turbo flat-six|641 hp|330 km/h|8-speed PDK
+Bugatti|Chiron|Supercar|France|Petrol|8.0 L quad-turbo W16|1,479 hp|420 km/h (limited)|7-speed dual-clutch
+McLaren|750S|Supercar|United Kingdom|Petrol|4.0 L twin-turbo V8|740 hp|332 km/h|7-speed dual-clutch
+BMW|M5 (G90)|Sedan|Germany|Hybrid|4.4 L V8 plug-in hybrid|717 hp|305 km/h (with option pack)|8-speed automatic
+Mercedes-Benz|AMG GT 63 (2023)|Coupe|Germany|Petrol|4.0 L twin-turbo V8|577 hp|315 km/h|9-speed automatic
+Audi|R8 V10 performance|Supercar|Germany|Petrol|5.2 L V10|612 hp|331 km/h|7-speed dual-clutch
+Toyota|GR Supra 3.0|Coupe|Japan|Petrol|3.0 L turbo inline-six|335 hp|250 km/h (limited)|8-speed automatic or 6-speed manual
+Honda|Civic Type R (FL5)|Hatchback|Japan|Petrol|2.0 L turbo four|324 hp|275 km/h|6-speed manual
+Nissan|GT-R (R35)|Coupe|Japan|Petrol|3.8 L twin-turbo V6|565 hp|about 315 km/h|6-speed dual-clutch
+Lexus|LC 500|Coupe|Japan|Petrol|5.0 L V8|about 464 hp|270 km/h (limited)|10-speed automatic
+Range Rover|SV P615|SUV|United Kingdom|Petrol|4.4 L twin-turbo V8|607 hp|261 km/h|8-speed automatic
+Tesla|Model S Plaid|Sedan|United States|Electric|Three electric motors|1,020 hp|322 km/h (with required hardware)|Single-speed
+Rolls-Royce|Phantom|Sedan|United Kingdom|Petrol|6.75 L twin-turbo V12|563 hp|250 km/h (limited)|8-speed automatic`;
+// Pakistan list: brand|model|type|country|fuel|engine|gearbox|price low|price high
+let P=`Toyota|Corolla|Sedan|Japan|Petrol|1.6 L or 1.8 L|Manual or CVT|6099000|7749000
+Honda|Civic|Sedan|Japan|Petrol|1.5 L turbo|CVT|8499000|10100000
+Honda|City|Sedan|Japan|Petrol|1.2 L or 1.5 L|CVT and other variants|4737000|6149000
+Suzuki|Alto|Hatchback|Japan|Petrol|660 cc|Manual or AGS|2994861|3326446
+Suzuki|Cultus|Hatchback|Japan|Petrol|1.0 L|Manual or AGS
+Suzuki|Swift|Hatchback|Japan|Petrol|1.2 L|Manual or CVT
+Suzuki|Mehran (discontinued)|Hatchback|Japan|Petrol|800 cc|Manual
+Toyota|Yaris|Sedan|Japan|Petrol|1.3 L or 1.5 L|Manual or CVT
+Toyota|Fortuner|SUV|Japan|Petrol or diesel|2.7 L petrol or 2.8 L diesel|Automatic
+Toyota|Hilux|Pickup|Japan|Diesel|2.8 L (Revo, varies by variant)|Manual or automatic
+Kia|Sportage|SUV|South Korea|Petrol or hybrid|Varies by variant|Automatic
+Hyundai|Tucson|SUV|South Korea|Petrol or hybrid|Varies by variant|Automatic`;
+W+=`
+Bentley|Continental GT Speed (W12)|Coupe|United Kingdom|Petrol|6.0 L twin-turbo W12|650 hp|335 km/h|8-speed dual-clutch
+Ford|Mustang Dark Horse|Coupe|United States|Petrol|5.0 L V8|500 hp|Not verified yet|6-speed manual or 10-speed automatic
+Chevrolet|Corvette Stingray (C8)|Supercar|United States|Petrol|6.2 L V8|490 to 495 hp|about 312 km/h|8-speed dual-clutch
+Hyundai|Ioniq 5 N|Hatchback|South Korea|Electric|Two electric motors|641 hp with boost|260 km/h|Single-speed
+Kia|EV6 GT|SUV|South Korea|Electric|Two electric motors|577 hp|260 km/h|Single-speed`;
+P+=`
+Changan|Alsvin|Sedan|China|Petrol|1.37 L or 1.5 L|Manual or dual-clutch
+MG|HS|SUV|China|Petrol or hybrid|Varies by variant|Automatic
+Haval|H6|SUV|China|Petrol or hybrid|Varies by variant|Automatic`;
+const rows=s=>s.split('\n').map(l=>l.split('|'));
+const id=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const cars=[...rows(W).map(([b,m,t,c,f,e,h,s,g])=>({b,m,t,c,f,e,h,s,g,col:'Worldwide',id:'w-'+id(b)})),
+...rows(P).map(([b,m,t,c,f,e,g,lo,hi])=>({b,m,t,c,f,e,g,lo:+lo||0,hi:+hi||0,h:R,s:R,col:'Pakistan',id:'p-'+id(b+m)}))];
+const price=c=>c.lo?`PKR ${c.lo.toLocaleString('en-US')} to ${c.hi.toLocaleString('en-US')}`:'Price not verified';
+let saved=[];try{saved=JSON.parse(localStorage.getItem('cw-garage'))||[]}catch(e){}
+const F={g:'',o:'',q:'',col:'',b:'',t:'',c:'',f:'',p:''};
+const app=document.getElementById('app');
+const art=c=>{const y=c.t=='SUV'||c.t=='Pickup'?18:c.t=='Supercar'||c.t=='Coupe'?42:30;return `<svg viewBox="0 0 300 110" role="img" aria-label="Illustration, not a photo"><path d="M12 82C14 64 40 62 75 58C105 ${y} 130 ${y-6} 170 ${y}L225 60C265 62 290 68 290 84H12Z" fill="none" stroke="#c9a45c" stroke-width="2"/><g fill="#000" stroke="#f1dca7" stroke-width="3"><circle cx="75" cy="85" r="18"/><circle cx="228" cy="85" r="18"/></g></svg>`};
+const heart=c=>`<button class="btn" data-save="${c.id}" aria-pressed="${saved.includes(c.id)}">${saved.includes(c.id)?'Remove from garage':'Save to garage'}</button>`;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cmp=get('cw-compare',[]),recent=get('cw-recent',[]);
+const DT=Object.fromEntries('Lamborghini:AWD:2,Ferrari:RWD:2,Porsche:AWD:4,Bugatti:AWD:2,McLaren:RWD:2,BMW:AWD:5,Mercedes-Benz:AWD:2 or 4,Audi:AWD:2,Toyota:RWD:2,Honda:FWD:4,Nissan:AWD:4,Lexus:RWD:4,Range Rover:AWD:4 or 5,Tesla:AWD:5,Rolls-Royce:RWD:4 or 5,Bentley:AWD:4,Ford:RWD:4,Chevrolet:RWD:2,Hyundai:AWD:5,Kia:AWD:5'.split(',').map(x=>{const [k,...r]=x.split(':');return [k,r]}));
+const U='Not verified yet',specs=c=>{const d=c.col=='Worldwide'?DT[c.b]:[];return [['Price',price(c)],['Engine',c.e],['Horsepower',c.h],['Torque',U],['Top speed',c.s],['Transmission',c.g],['Drivetrain',d[0]||U],['Fuel',c.f],['Seats',d[1]||U],['Body type',c.t],['Country of brand',c.c],['Model year',U],['Dimensions',U],['Features',U]]};
+const cbtn=c=>`<button class="btn" data-cmp="${c.id}">${cmp.includes(c.id)?'Remove from compare':'Add to compare'}</button>`;
+const card=c=>`<article class="card"><div data-photo="${c.id}" data-n="1">${art(c)}</div><h3>${c.b} ${c.m}</h3><p>${c.t}, ${c.f}</p><p>${price(c)}</p><a class="btn fill" href="#${c.id}">View details</a>${heart(c)}${cbtn(c)}</article>`;
+const grid=l=>`<div class="grid">${l.map(card).join('')}</div>`;
+function results(){const l=cars.filter(c=>(c.b+' '+c.m).toLowerCase().includes(F.q.toLowerCase().trim())&&['col','b','t','c'].every(k=>!F[k]||c[k]==F[k])&&(!F.f||c.f.toLowerCase().includes(F.f.toLowerCase()))&&(!F.p||(F.p=='none'?!c.lo:c.lo&&(F.p=='a'?c.lo<5e6:F.p=='b'?c.lo>=5e6&&c.lo<8e6:c.lo>=8e6)))&&(!F.g||c.g.toLowerCase().includes(F.g)));
+if(F.o)l.sort((x,y)=>F.o=='b'?x.b.localeCompare(y.b):(x.lo?(F.o=='hi'?-x.lo:x.lo):1e12)-(y.lo?(F.o=='hi'?-y.lo:y.lo):1e12));
+document.getElementById('res').innerHTML=`<p class="mut">${l.length} cars</p>`+(l.length?grid(l):'<p>No cars match. Clear the filters to see them all.</p>')}
+const sel=(k,label,vals)=>`<select data-f="${k}" aria-label="${label}"><option value="">${label}</option>${vals.map(v=>{const [x,n]=Array.isArray(v)?v:[v,v];return `<option value="${x}"${F[k]==x?' selected':''}>${n}</option>`}).join('')}</select>`;
+const uniq=k=>[...new Set(cars.map(c=>c[k]))].sort();
+function render(){const h=location.hash.slice(1),car=cars.find(c=>c.id==h);
+if(car){recent=[car.id,...recent.filter(x=>x!=car.id)].slice(0,4);put('cw-recent',recent);
+const q=encodeURIComponent(car.b+' '+car.m.replace(/\(.*\)/,''));
+app.innerHTML=`<a class="btn" href="#cars">Back to cars</a><h2>${car.b} ${car.m}</h2><h2>Exterior</h2><div class="grid" data-photo="${car.id}" data-n="4">${art(car)}</div><h2>Interior</h2><div class="grid" data-photo="${car.id}" data-n="4" data-in="1"><p class="mut">Interior photos haven’t loaded.</p></div><a class="btn" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${q}&title=Special:MediaSearch&type=image">Browse exterior photos</a><a class="btn" target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=${q}+interior&title=Special:MediaSearch&type=image">Browse interior photos</a>${heart(car)}${cbtn(car)}<a class="btn" href="#showroom">3D showroom</a><p>The ${car.b} ${car.m} is a ${car.f.toLowerCase()} ${car.t.toLowerCase()} in our ${car.col} collection.</p><h2>Specifications</h2><dl>${specs(car).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p class="mut">${car.col=='Worldwide'?'Reference figures from general knowledge, not checked against the maker’s current sheet. Values vary by market.':car.lo?'Price from news reports found on 27 December 2026 ('+(car.m=='Corolla'?'introductory ex-factory, invoices to 31 December 2026':car.b=='Honda'?'reported July 2026':'2026 list')+'). Confirm with a dealer.':'Confirm specifications and price with a dealer.'}</p><h2>Similar cars</h2>${grid(cars.filter(c=>c.t==car.t&&c.id!=car.id).slice(0,3))}`}
+else if(h=='compare'){compare()}else if(h=='showroom'){showroom()}else if(h=='about'){app.innerHTML=ABOUT}
+else if(h=='cars'){app.innerHTML=`<h2>Car collection</h2><div class="filters"><input type="search" data-f="q" placeholder="Search by brand or model" aria-label="Search" value="${F.q.replace(/"/g,'&quot;')}">${sel('col','All collections',['Worldwide','Pakistan'])}${sel('b','All brands',uniq('b'))}${sel('t','All types',uniq('t'))}${sel('c','All countries',uniq('c'))}${sel('f','All fuels',['Petrol','Diesel','Hybrid','Electric'])}${sel('p','Any price',[['a','Starts under PKR 50 lakh'],['b','PKR 50 to 80 lakh'],['c','PKR 80 lakh and up'],['none','Price not verified']])}${sel('g','Any transmission',[['manual','Manual'],['automatic','Automatic'],['dual-clutch','Dual-clutch'],['cvt','CVT'],['single-speed','Single-speed']])}${sel('o','Sort by',[['b','Brand A to Z'],['lo','Price, low first'],['hi','Price, high first']])}</div><button class="btn" data-clear>Clear filters</button><div id="res"></div>`;results()}
+else if(h=='garage'){const l=cars.filter(c=>saved.includes(c.id));app.innerHTML='<h2>My garage</h2>'+configs()+(l.length?grid(l):'<p>Your garage is empty. Save a car to keep it here.</p><a class="btn fill" href="#cars">Explore cars</a>')}
+else{app.innerHTML=`<section class="hero"><h1>Discover. Customize. Experience.</h1><p class="mut">A showroom for the world’s icons and Pakistan’s favourites.</p>${art({t:'Supercar'})}<div><a class="btn fill" href="#cars" data-col="">Explore cars</a><a class="btn" href="#cars" data-type="Supercar">Discover supercars</a></div></section><input type="search" data-home placeholder="Search cars, then press return" aria-label="Search cars">${[['Featured luxury cars',['Lamborghini','Bugatti','Rolls-Royce']],['Popular Pakistani cars',['p:Alto','p:Civic','p:Corolla']]].map(([n,k])=>`<h2>${n}</h2>${grid(k.map(x=>cars.find(c=>x[1]==':'?c.col=='Pakistan'&&c.m==x.slice(2):c.b==x)))}`).join('')}<h2>Latest additions to the site</h2>${grid(cars.filter(c=>['Bentley','Haval','MG'].includes(c.b)))}${recent.length?'<h2>Recently viewed</h2>'+grid(recent.map(i=>cars.find(c=>c.id==i)).filter(Boolean)):''}<h2>Browse by category</h2>${uniq('t').map(t=>`<a class="btn" href="#cars" data-type="${t}">${t}</a>`).join('')}<h2>Brands</h2>${uniq('b').map(b=>`<a class="btn" href="#cars" data-brand="${b}">${b}</a>`).join('')}<h2>Compare and explore</h2><a class="btn" href="#compare">Compare cars</a><a class="btn" href="#showroom">Open 3D showroom</a><h2>Collections</h2><a class="btn" href="#cars" data-col="Worldwide">Worldwide cars</a><a class="btn" href="#cars" data-col="Pakistan">Pakistan cars</a>`}}
+const ABOUT=`<h2>About CAR WORLD</h2><p>A showcase of international and Pakistani cars. Unchecked or missing data is labelled.</p><h2>Contact</h2><p>A contact form needs a form service or server to deliver messages, and none is connected yet, so there is no form here.</p>`;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;setTimeout(()=>t.textContent='',3000)}
+function compare(){const l=cmp.map(i=>cars.find(c=>c.id==i)).filter(Boolean);if(!l.length){app.innerHTML='<h2>Compare cars</h2><p>Choose up to three cars with “Add to compare”.</p><a class="btn fill" href="#cars">Choose cars</a>';return}
+const t=l.map(specs);app.innerHTML=`<h2>Compare cars</h2><p class="mut">Gold rows differ. Figures are unchecked unless the car page says otherwise.</p><div style="overflow-x:auto"><table><tr><th></th>${l.map(c=>`<th>${c.b} ${c.m}<br>${cbtn(c)}</th>`).join('')}</tr>${t[0].map(([n],i)=>`<tr class="${new Set(t.map(x=>x[i][1])).size>1?'diff':''}"><th>${n}</th>${t.map(x=>`<td>${x[i][1]}</td>`).join('')}</tr>`).join('')}</table></div>`}
+const configs=()=>{const k=Object.keys(get('cw-config',{}));return k.length?`<p>Saved paint setups: ${k.map(esc).join(', ')}. <a href="#showroom">Load the same model file to apply one.</a></p>`:''},esc=x=>String(x).replace(/[&<>"]/g,m=>'&#'+m.charCodeAt(0)+';');
+const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/';
+const load=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=CDN+u;e.onload=ok;e.onerror=()=>{e.remove();no()};document.head.append(e)});
+let V;
+async function showroom(){app.innerHTML=`<h2>3D showroom</h2><p>No car model is included, because each one needs a licence. Choose a .glb file you’re allowed to use from your iPhone’s Files app. It stays on your phone.</p><label class="btn">Choose 3D model<input id="file" type="file" accept=".glb" hidden></label><p id="msg" role="status">Loading the 3D viewer…</p><div id="stage"></div><div id="tools" hidden><p>Drag to rotate, pinch to zoom.</p><select id="part" aria-label="Part to colour"></select>${['#8b0000','#0a2a5e','#c9a45c','#f2f2f2','#111111','#35654d'].map(c=>`<button class="btn" data-paint="${c}" style="background:${c};width:46px" aria-label="Colour ${c}"></button>`).join('')}<br>${[['Front',0,4],['Side',4,0],['Rear',0,-4]].map(([n,x,z])=>`<button class="btn" data-view="${x},${z}">${n}</button>`).join('')}<button class="btn" id="keep">Save setup</button><button class="btn" id="reset">Reset colours</button></div>`;
+const $=i=>document.getElementById(i);
+try{if(!window.THREE)await load('build/three.min.js');if(!THREE.GLTFLoader)await load('examples/js/loaders/GLTFLoader.js');if(!THREE.OrbitControls)await load('examples/js/controls/OrbitControls.js')}catch(e){if($('msg'))$('msg').textContent='The 3D viewer didn’t load. Check your internet connection and reopen this page.';return}
+const st=$('stage');if(!st)return;let ren;try{ren=new THREE.WebGLRenderer({antialias:true})}catch(e){$('msg').textContent='This browser couldn’t start 3D graphics.';return}
+const w=st.clientWidth,h=320;ren.setSize(w,h);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;st.append(ren.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,w/h,.1,100);cam.position.set(3,1.5,3.5);
+sc.add(new THREE.HemisphereLight(0xffffff,0x221a08,1.3));const sun=new THREE.DirectionalLight(0xffe2a8,1.5);sun.position.set(3,5,2);sc.add(sun);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(3,64),new THREE.MeshStandardMaterial({color:0x1a150b}));floor.rotation.x=-Math.PI/2;sc.add(floor);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enablePan=false;ctl.minDistance=2;ctl.maxDistance=8;
+(function loop(){if(!st.isConnected){ren.dispose();return}requestAnimationFrame(loop);ren.render(sc,cam)})();
+$('msg').textContent='Viewer ready. Choose a model.';
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('msg').textContent='Loading model…';const fail=()=>$('msg').textContent='That file couldn’t be opened. Use an uncompressed .glb file.';
+try{new THREE.GLTFLoader().parse(await f.arrayBuffer(),'',g=>{if(V)sc.remove(V.o);const o=g.scene,box=new THREE.Box3().setFromObject(o),size=box.getSize(new THREE.Vector3()),k=2.8/Math.max(size.x,size.y,size.z),mid=box.getCenter(new THREE.Vector3());o.scale.multiplyScalar(k);o.position.sub(mid.multiplyScalar(k));o.position.y+=size.y*k/2;sc.add(o);
+const mats=new Map;o.traverse(n=>n.material&&[].concat(n.material).forEach(m=>m.color&&mats.set(m,m.color.getHex())));V={o,name:f.name,m:[...mats]};
+$('part').innerHTML=V.m.map(([m],i)=>`<option value="${i}">${esc(m.name||'Part '+(i+1))}</option>`).join('');const a=V.m.findIndex(([m])=>/paint|body/i.test(m.name));if(a>=0)$('part').value=a;
+(get('cw-config',{})[f.name]||[]).forEach((c,i)=>V.m[i]&&V.m[i][0].color.setHex(c));$('tools').hidden=false;$('msg').textContent=f.name+' loaded. Pick a part, then a colour.'},fail)}catch(x){fail()}};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b||!V)return;if(b.dataset.paint)V.m[$('part').value]?.[0].color.set(b.dataset.paint);if(b.dataset.view){const[x,z]=b.dataset.view.split(',');cam.position.set(+x,1.2,+z);ctl.update()}
+if(b.id=='reset')V.m.forEach(([m,c])=>m.color.setHex(c));if(b.id=='keep'){const all=get('cw-config',{});all[V.name]=V.m.map(([m])=>m.color.getHex());put('cw-config',all);toast('Setup saved on this device.')}}}
+const strip=h=>String(h||'').replace(/<[^>]*>/g,'').trim(),PC={};
+async function find(c,inside){const k=c.id+inside;if(PC[k])return PC[k];const name=c.b+' '+c.m.replace(/\(.*\)/,'').trim();
+const u='https://commons.wikimedia.org/w/api.php?origin=*&format=json&action=query&generator=search&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=640&gsrsearch='+encodeURIComponent(name+(inside?' interior':''));
+const j=await (await fetch(u)).json(),words=c.m.replace(/\(.*\)/,'').toLowerCase().split(' ')[0];
+return PC[k]=Object.values(j.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(p=>{const t=p.title.toLowerCase(),i=p.imageinfo?.[0];return i&&i.mime=='image/jpeg'&&i.extmetadata?.LicenseShortName&&t.includes(words)&&/interior|dashboard|cockpit/.test(t)==!!inside&&!/engine|badge|logo/.test(t)}).map(p=>p.imageinfo[0])}
+async function fill(el){const c=cars.find(x=>x.id==el.dataset.photo);try{const l=(await find(c,el.dataset.in||'')).slice(0,+el.dataset.n);
+if(!l.length){if(el.dataset.in)el.innerHTML='<p class="mut">No matching interior photo found.</p>';return}
+el.innerHTML=l.map(i=>{const m=i.extmetadata;return `<figure><img src="${esc(i.thumburl)}" alt="${c.b} ${c.m}${el.dataset.in?' interior':''}" loading="lazy"><figcaption><a href="${esc(i.descriptionurl)}" target="_blank" rel="noopener">${esc(strip(m.Artist?.value)||'See author')}, ${esc(m.LicenseShortName.value)}</a></figcaption></figure>`}).join('')}catch(e){if(el.dataset.in)el.innerHTML='<p class="mut">Photos can’t load in this preview or while offline. They need the hosted copy of the site.</p>'}}
+const io=window.IntersectionObserver&&new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);fill(x.target)}}),{rootMargin:'200px'});
+if(io&&window.MutationObserver)new MutationObserver(()=>document.querySelectorAll('[data-photo]:not([data-w])').forEach(el=>{el.dataset.w=1;io.observe(el)})).observe(app,{childList:true,subtree:true});
+addEventListener('click',e=>{const t=e.target.closest('[data-save],[data-clear],[data-col],[data-type],[data-brand],[data-cmp]');if(!t)return;const d=t.dataset;
+if(d.cmp){if(cmp.includes(d.cmp))cmp=cmp.filter(x=>x!=d.cmp);else if(cmp.length<3)cmp.push(d.cmp);else return toast('Compare holds three cars. Remove one first.');put('cw-compare',cmp);const y=scrollY;location.hash=='#cars'?results():render();scrollTo(0,y)}
+else if(d.save){saved=saved.includes(d.save)?saved.filter(x=>x!=d.save):[...saved,d.save];try{localStorage.setItem('cw-garage',JSON.stringify(saved))}catch(e){}const y=scrollY;location.hash=='#cars'?results():render();if(location.hash=='#cars')scrollTo(0,y)}
+else{Object.keys(F).forEach(k=>F[k]='');if('col'in d)F.col=d.col;if(d.type)F.t=d.type;if(d.brand)F.b=d.brand;if('clear'in d)render()}});
+addEventListener('input',e=>{const k=e.target.dataset.f;if(k){F[k]=e.target.value;results()}});
+addEventListener('keydown',e=>{if(e.key=='Enter'&&'home'in e.target.dataset){Object.keys(F).forEach(k=>F[k]='');F.q=e.target.value;location.hash='cars'}});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});render();
+</script></body></html>
